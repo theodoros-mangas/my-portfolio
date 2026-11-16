@@ -158,15 +158,19 @@
   <main class="container pb-5" id="main">
     <section class="hero mb-4">
       <div class="text-center py-4">
+        <img class="hero-photo" src="assets/img/theodoros-mangas.webp" alt="Theodoros Mangas" width="120"
+          height="120" decoding="async" fetchpriority="high">
         <h1 class="fw-bold mb-2">Theodoros Mangas</h1>
         <p class="hero-role mb-1">Software Engineer <span class="note-muted">-</span> Python · Django</p>
         <p class="hero-facts mb-3">Komotini, Greece · remote · open to EU/UK relocation · employment or contract</p>
-        <p class="lead mb-3">Backend-focused, comfortable across the full stack. I build, ship and run Django
-          applications end to end: two live production platforms and a solo-built engineering SaaS now in restricted
-          beta.</p>
-        <p class="mb-4">A surveying and geoinformatics background means I test coordinate maths to the millimetre
-          against official values, and design for how field data actually breaks: validation-first, fail loud, never
-          silently wrong.</p>
+        <p class="lead mb-3">I build and run Django web apps end to end: from the database to the server they
+          live on.</p>
+        <ul class="hero-stats mb-4">
+          <li>2 live production sites</li>
+          <li>1 SaaS in beta</li>
+          <li>~1,300 automated tests</li>
+          <li>10+ years in surveying</li>
+        </ul>
         <div class="d-flex flex-wrap gap-2 justify-content-center">
           <a class="btn btn-solid" href="assets/files/Theodoros_Mangas_CV.pdf" target="_blank" rel="noopener">Download
             CV</a>
@@ -265,10 +269,13 @@
                   </div>
                   <span class="status-pill status-build">beta</span>
                 </div>
+                <p class="project-plain">A toolbox for surveyors and offices: PDF, image and text tools, plus a map workspace for Greek land-registry work.</p>
                 <p class="project-desc">PDF, image and OCR tools plus a full-screen Leaflet Surveyor Toolkit for
                   Greek cadastral work, in English and Greek, with Free/Pro/Enterprise tiers enforced server-side
                   through DRF permissions.</p>
-                <div class="project-meta">
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
                   <strong>Background jobs:</strong> Celery/Redis pipelines for OCR and PDF conversion with bounded
                   retries, late acknowledgement, time limits and atomic result writes. Uploads up to 50 MB are staged
                   on disk and passed to workers by path, keeping them out of Redis messages.<br>
@@ -280,7 +287,8 @@
                   the millimetre against official values.<br>
                   <strong>Status:</strong> 230+ commits since July 2025. A restricted beta is open to invited
                   engineers while the build continues.
-                </div>
+                  </div>
+                </details>
                 <div class="tech-stack">
                   <span class="tag">Python</span>
                   <span class="tag">Django 6</span>
@@ -335,16 +343,20 @@
                   </div>
                   <span class="status-pill status-live">live</span>
                 </div>
+                <p class="project-plain">The website and client area of my own engineering office, with free tools that engineers use to convert survey files.</p>
                 <p class="project-desc">Full-stack Django platform I built and operate for my own technical-office
                   practice: dynamic service pages, a project showcase, team profiles, bilingual content
                   (Greek/English) and a customer management area.</p>
-                <div class="project-meta">
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
                   <strong>Public toolbox:</strong> Generates DXF from coordinate files and converts between
                   DXF/KML/KMZ/GeoJSON with GGRS87 (ΕΓΣΑ87) ↔ WGS84 reprojection, using ezdxf and pyproj.<br>
                   <strong>Highlights:</strong> Multilingual CMS, integrated GIS tools, QR code generation, secure
                   client portals.<br>
                   <strong>Status:</strong> Live since 2022 and in daily use, with 10+ public engineering utilities.
-                </div>
+                  </div>
+                </details>
                 <div class="tech-stack">
                   <span class="tag">Python</span>
                   <span class="tag">Django</span>
@@ -396,11 +408,14 @@
                   </div>
                   <span class="status-pill status-live">live</span>
                 </div>
+                <p class="project-plain">A bilingual museum website whose team edits everything themselves through a simple dashboard I built for them.</p>
                 <p class="project-desc">Full-stack Django site built for a museum client in place of an off-the-shelf
                   CMS, so every part of the site (exhibits, events, pages, team, media) is editable by their own
                   staff through a purpose-built moderator dashboard, with soft delete and superuser-only restore.
                 </p>
-                <div class="project-meta">
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
                   <strong>Highlights:</strong> Full CRUD over exhibits and events (RSVP booking + calendar export);
                   bilingual EL/EN throughout.<br>
                   <strong>Privacy by design:</strong> Self-hosted, cookie-free analytics with daily-rotating visitor
@@ -410,7 +425,8 @@
                   database and media.<br>
                   <strong>Status:</strong> Built solo over ~3 months, delivered September 2026. In daily use by the
                   museum team; I maintain it on an ongoing basis.
-                </div>
+                  </div>
+                </details>
                 <div class="tech-stack">
                   <span class="tag">Python</span>
                   <span class="tag">Django 6</span>
@@ -467,16 +483,20 @@
                   </div>
                   <span class="status-pill status-build">deploy-ready</span>
                 </div>
+                <p class="project-plain">Volunteer teams see on a map which parts of the city need care next, and log what they've done.</p>
                 <p class="project-desc">Volunteer teams log care, cleaning and watering work against real places on
                   a live Leaflet map, where pin colour shows how recently each place was looked after. Action types,
                   teams and volunteer intake are all managed from an admin panel.</p>
-                <div class="project-meta">
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
                   <strong>Highlights:</strong> Configurable bilingual action types, each with its own map page;
                   volunteer applications with expiring single-use invite links; per-team roles (member, team lead,
                   moderator) checked through one permissions module; per-team daily statistics; Greek/English UI.<br>
                   <strong>Quality:</strong> 258 tests in GitHub Actions, run against both SQLite and PostgreSQL.<br>
                   <strong>Status:</strong> Built and deployment-ready; not yet running with live users.
-                </div>
+                  </div>
+                </details>
                 <div class="tech-stack">
                   <span class="tag">Python 3.13</span>
                   <span class="tag">Django 6</span>
@@ -501,6 +521,10 @@
       <div class="panel">
         <h2 class="panel-title">about-me/</h2>
         <div class="panel-body">
+          <p class="mb-3">
+            For 10+ years as a land surveyor I kept hitting tools that were manual, brittle, or missing, so I
+            started building them.
+          </p>
           <p class="mb-3">
             Software engineer specialising in Python, Django and PostgreSQL. I build full-stack on my own products,
             but my strongest focus is the backend: data modelling, REST APIs, background jobs, data processing and

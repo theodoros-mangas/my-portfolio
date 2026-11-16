@@ -116,6 +116,51 @@
             delivery, and the content model absorbed them.</li>
         </ul>
 
+        <figure class="case-figure">
+          <svg class="dg" viewBox="0 20 760 256" role="img" font-size="13"
+            aria-label="Photo anchors across languages: the Greek text has five paragraphs and the English text has three. Photo A is anchored to paragraph 2 and appears beside paragraph 2 in both languages. Photo B is anchored to paragraph 4: it appears beside Greek paragraph 4, but English has no paragraph 4, so in English it falls back to the gallery.">
+            <defs>
+              <marker id="dgArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+                orient="auto-start-reverse"><path class="dg-arrow" d="M0 0L10 5L0 10z" /></marker>
+            </defs>
+            <text class="dg-name" x="140" y="40" text-anchor="middle">Greek (ελ): 5 paragraphs</text>
+            <text class="dg-name" x="380" y="40" text-anchor="middle">Photos: one anchor each</text>
+            <text class="dg-name" x="620" y="40" text-anchor="middle">English (en): 3 paragraphs</text>
+            <g class="dg-line">
+              <path d="M300 117H244" marker-end="url(#dgArrowI)" />
+              <path d="M460 117H516" marker-end="url(#dgArrowI)" />
+              <path d="M300 205H244" marker-end="url(#dgArrowI)" />
+              <path d="M460 205H490V249H516" marker-end="url(#dgArrowI)" />
+            </g>
+            <rect class="dg-box" x="40" y="56" width="200" height="34" rx="6" />
+            <text x="140" y="78" text-anchor="middle">¶1</text>
+            <rect class="dg-box" x="40" y="100" width="200" height="34" rx="6" />
+            <text x="140" y="122" text-anchor="middle">¶2</text>
+            <rect class="dg-box" x="40" y="144" width="200" height="34" rx="6" />
+            <text x="140" y="166" text-anchor="middle">¶3</text>
+            <rect class="dg-box" x="40" y="188" width="200" height="34" rx="6" />
+            <text x="140" y="210" text-anchor="middle">¶4</text>
+            <rect class="dg-box" x="40" y="232" width="200" height="34" rx="6" />
+            <text x="140" y="254" text-anchor="middle">¶5</text>
+            <rect class="dg-box" x="520" y="56" width="200" height="34" rx="6" />
+            <text x="620" y="78" text-anchor="middle">¶1</text>
+            <rect class="dg-box" x="520" y="100" width="200" height="34" rx="6" />
+            <text x="620" y="122" text-anchor="middle">¶2</text>
+            <rect class="dg-box" x="520" y="144" width="200" height="34" rx="6" />
+            <text x="620" y="166" text-anchor="middle">¶3</text>
+            <rect class="dg-box dg-good" x="520" y="232" width="200" height="34" rx="6" />
+            <text class="dg-name" x="620" y="254" text-anchor="middle">Gallery (fallback)</text>
+            <rect class="dg-box dg-key" x="300" y="100" width="160" height="34" rx="6" />
+            <text class="dg-name" x="380" y="122" text-anchor="middle">Photo A · anchor 2</text>
+            <rect class="dg-box dg-key" x="300" y="188" width="160" height="34" rx="6" />
+            <text class="dg-name" x="380" y="210" text-anchor="middle">Photo B · anchor 4</text>
+            <text class="dg-sub" x="380" y="244" text-anchor="middle">English has no ¶4,</text>
+            <text class="dg-sub" x="380" y="260" text-anchor="middle">so B moves to the gallery</text>
+          </svg>
+          <figcaption>One anchor index serves both languages. When the anchor runs past the shorter text, the photo
+            falls back to the gallery instead of disappearing or breaking the page.</figcaption>
+        </figure>
+
         <h2>What broke</h2>
         <ul class="about-list">
           <li><strong>Every image returned 404 (19 August 2026).</strong> After a routine pull and rebuild, all media was

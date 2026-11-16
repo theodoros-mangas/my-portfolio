@@ -340,6 +340,7 @@ body.matrixmode-active.bg-dev{
 
   .hero .lead{ font-size: 1.05rem; }
   .hero h1{ font-size: 1.75rem; }
+  .hero-photo{ width: 96px; height: 96px; }
 
   .project-card .card-head{
     flex-wrap: wrap;
@@ -396,6 +397,34 @@ body.matrixmode-active.bg-dev{
 
 .text-accent {
   color: var(--accent);
+}
+
+.hero-photo{
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+}
+
+.hero-stats{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.hero-stats li{
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: var(--text);
 }
 
 .hero-role{
@@ -711,6 +740,27 @@ body.matrixmode-active.bg-dev{
 }
 
 .project-meta strong{ color: var(--text); font-weight: 600; }
+
+.project-plain{
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.project-details{ margin-bottom: 12px; }
+.project-details > summary{
+  cursor: pointer;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.project-details > summary:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.project-details .project-meta{ margin-bottom: 0; }
 
 .project-actions{
   margin-top: auto;

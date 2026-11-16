@@ -127,6 +127,49 @@
             allowlist reach <code>order_by</code>.</li>
         </ul>
 
+        <figure class="case-figure">
+          <svg class="dg" viewBox="0 80 760 232" role="img" font-size="13"
+            aria-label="Volunteer intake: a volunteer applies through a public form and the application is stored as pending. An admin accepts or declines it, and the decision records who decided and when. Accepting sends a single-use invite email that expires. Signing up through the invite creates the user and their personal team in one transaction.">
+            <defs>
+              <marker id="dgArrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+                orient="auto-start-reverse"><path class="dg-arrow" d="M0 0L10 5L0 10z" /></marker>
+            </defs>
+            <g class="dg-line">
+              <path d="M184 126H208" marker-end="url(#dgArrowC)" />
+              <path d="M368 126H392" marker-end="url(#dgArrowC)" />
+              <path d="M552 126H576" marker-end="url(#dgArrowC)" />
+              <path d="M288 162V230" marker-end="url(#dgArrowC)" />
+              <path d="M656 162V230" marker-end="url(#dgArrowC)" />
+            </g>
+            <rect class="dg-box" x="24" y="90" width="160" height="72" rx="8" />
+            <text class="dg-name" x="104" y="114" text-anchor="middle">Public form</text>
+            <text class="dg-sub" x="104" y="134" text-anchor="middle">volunteer applies</text>
+            <text class="dg-sub" x="104" y="150" text-anchor="middle">in Greek or English</text>
+            <rect class="dg-box" x="208" y="90" width="160" height="72" rx="8" />
+            <text class="dg-name" x="288" y="114" text-anchor="middle">Pending</text>
+            <text class="dg-sub" x="288" y="134" text-anchor="middle">waits for an</text>
+            <text class="dg-sub" x="288" y="150" text-anchor="middle">admin decision</text>
+            <rect class="dg-box dg-good" x="392" y="90" width="160" height="72" rx="8" />
+            <text class="dg-name" x="472" y="114" text-anchor="middle">Accepted</text>
+            <text class="dg-sub" x="472" y="134" text-anchor="middle">records who decided</text>
+            <text class="dg-sub" x="472" y="150" text-anchor="middle">and when</text>
+            <rect class="dg-box" x="576" y="90" width="160" height="72" rx="8" />
+            <text class="dg-name" x="656" y="114" text-anchor="middle">Invite email</text>
+            <text class="dg-sub" x="656" y="134" text-anchor="middle">single-use link</text>
+            <text class="dg-sub" x="656" y="150" text-anchor="middle">that expires</text>
+            <rect class="dg-box dg-bad" x="208" y="234" width="160" height="72" rx="8" />
+            <text class="dg-name" x="288" y="258" text-anchor="middle">Declined</text>
+            <text class="dg-sub" x="288" y="278" text-anchor="middle">records who decided</text>
+            <text class="dg-sub" x="288" y="294" text-anchor="middle">and when</text>
+            <rect class="dg-box dg-key" x="576" y="234" width="160" height="72" rx="8" />
+            <text class="dg-name" x="656" y="258" text-anchor="middle">Sign-up</text>
+            <text class="dg-sub" x="656" y="278" text-anchor="middle">user + personal team</text>
+            <text class="dg-sub" x="656" y="294" text-anchor="middle">in one transaction</text>
+          </svg>
+          <figcaption>Every application leaves an audit trail, and a sign-up either creates both the user and their
+            team or nothing at all, so a half-finished sign-up can't leave orphaned records.</figcaption>
+        </figure>
+
         <h2>How it evolved</h2>
         <ul class="about-list">
           <li><strong>From hardcoded choices to data.</strong> The first version had three fixed action types. They're
