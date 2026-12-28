@@ -23,7 +23,7 @@ No build step and no runtime dependencies.
 index.html                      Home page: projects, about, experience, skills, contact
 case-studies/
   topotech/index.html           Case study pages (one article each, with inline SVG diagrams)
-  handytools/index.html         Redirect to topotech/ (the product was renamed)
+  handytools/index.html         Redirect from an old URL to topotech/
   iasmos-museum/index.html
   citycare/index.html
 404.html                        Not-found page (uses absolute /my-portfolio/ paths, see below)
