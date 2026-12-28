@@ -22,7 +22,8 @@ No build step and no runtime dependencies.
 ```
 index.html                      Home page: projects, about, experience, skills, contact
 case-studies/
-  handytools/index.html         Case study pages (one article each, with inline SVG diagrams)
+  topotech/index.html           Case study pages (one article each, with inline SVG diagrams)
+  handytools/index.html         Redirect to topotech/ (the product was renamed)
   iasmos-museum/index.html
   citycare/index.html
 404.html                        Not-found page (uses absolute /my-portfolio/ paths, see below)
@@ -32,6 +33,7 @@ assets/
   app.js                        Terminal, galleries, lightbox, sticky header, back-to-top
   files/                        CV (PDF)
   img/                          Favicons, social card, screenshots/
+  video/                        TopoTech demo (MP4)
 ```
 
 Old `#case-handytools`, `#case-iasmos` and `#case-citycare` links on the home page redirect to the matching case study page.

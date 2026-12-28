@@ -167,10 +167,8 @@ function initializeTerminal() {
   terminalInput.setAttribute('inputmode', 'text');
   terminalInput.style.fontSize = '16px';
 
-  // Kept visually hidden but focusable. Anchored to the top of the scroll
-  // content rather than the viewport edge: an absolutely positioned box with
-  // bottom:0 sits wherever the container is scrolled, and the browser's
-  // scroll-focused-element-into-view then fights our own scrollToBottom.
+  // Visually hidden but focusable. Anchored to the top of the scroll content so
+  // the browser's scroll-into-view on focus doesn't conflict with scrollToBottom.
   terminalInput.style.position = 'absolute';
   terminalInput.style.opacity = '0';
   terminalInput.style.width = '1px';
@@ -186,7 +184,7 @@ function initializeTerminal() {
 
   terminalBody.addEventListener('click', (e) => {
     if (e.target.closest('.chip')) return;
-    // Don't steal focus or yank the view while the user is selecting text.
+    // Keep focus and scroll position while the user is selecting text.
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
     focusInput();
@@ -288,7 +286,7 @@ const easterEggs = [
       '├── README.md\n' +
       '├── LICENSE\n' +
       '├── case-studies/\n' +
-      '│   ├── handytools/\n' +
+      '│   ├── topotech/\n' +
       '│   ├── iasmos-museum/\n' +
       '│   └── citycare/\n' +
       '└── assets/\n' +
@@ -296,6 +294,7 @@ const easterEggs = [
       '    ├── style.css\n' +
       '    ├── files/\n' +
       '    │   └── Theodoros_Mangas_CV.pdf\n' +
+      '    ├── video/\n' +
       '    └── img/\n' +
       '        ├── favicon-32.png\n' +
       '        ├── apple-touch-icon.png\n' +
@@ -406,6 +405,8 @@ function initializeGalleries() {
     const caption = card.querySelector('[data-caption-target]');
     if (shots.length < 2 || thumbs.length !== shots.length) return;
 
+    const updatePreview = initializePreview(card);
+
     const show = (index) => {
       shots.forEach((img, i) => img.classList.toggle('is-active', i === index));
       thumbs.forEach((btn, i) => {
@@ -417,6 +418,7 @@ function initializeGalleries() {
       if (caption) {
         caption.textContent = shots[index].dataset.caption || '';
       }
+      updatePreview();
     };
 
     thumbs.forEach((btn, i) => {
@@ -435,6 +437,54 @@ function initializeGalleries() {
   });
 }
 
+// Plays a short silent clip over a video slide while it is hovered or its thumbnail
+// has keyboard focus. The clip is only downloaded the first time it is needed.
+function initializePreview(card) {
+  const poster = card.querySelector('.shot-frame img[data-preview]');
+  const canHover = window.matchMedia('(hover: hover)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!poster) return () => {};
+
+  let clip = null;
+  let hovered = false;
+  let focused = false;
+
+  const update = () => {
+    const wanted = (hovered || focused) && poster.classList.contains('is-active')
+      && canHover.matches && !reducedMotion.matches;
+
+    if (!wanted) {
+      clip?.pause();
+      clip?.classList.remove('is-playing');
+      return;
+    }
+    if (!clip) {
+      clip = document.createElement('video');
+      clip.className = 'shot-preview';
+      clip.muted = true;
+      clip.loop = true;
+      clip.playsInline = true;
+      clip.tabIndex = -1;
+      clip.setAttribute('aria-hidden', 'true');
+      clip.src = poster.dataset.preview;
+      clip.addEventListener('playing', () => clip.classList.toggle('is-playing', !clip.paused));
+      poster.after(clip);
+    }
+    clip.play().catch(() => {});
+  };
+
+  card.querySelectorAll('.shot-frame, .shot-thumbs').forEach((area) => {
+    area.addEventListener('pointerenter', () => { hovered = true; update(); });
+    area.addEventListener('pointerleave', () => { hovered = false; update(); });
+  });
+
+  const thumbs = card.querySelector('.shot-thumbs');
+  thumbs.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); update(); });
+  thumbs.addEventListener('focusout', () => { focused = false; update(); });
+
+  return update;
+}
+
 function initializeLightbox() {
   const lightbox = document.getElementById('lightbox');
   const frames = document.querySelectorAll('.shot-frame');
@@ -444,13 +494,43 @@ function initializeLightbox() {
   const closeButton = lightbox.querySelector('.lightbox-close');
   const prevButton = lightbox.querySelector('.lightbox-prev');
   const nextButton = lightbox.querySelector('.lightbox-next');
+  let video = null;
   let shots = [];
   let index = 0;
   let gallery = null;
   let lastTrigger = null;
 
+  const stopVideo = () => {
+    if (!video) return;
+    video.remove();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video = null;
+  };
+
+  const startVideo = (shot) => {
+    video = document.createElement('video');
+    video.className = 'lightbox-img lightbox-video';
+    video.controls = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.width = 1280;
+    video.height = 720;
+    video.poster = shot.currentSrc || shot.src;
+    video.setAttribute('aria-label', shot.alt || 'Demo video');
+    video.src = shot.dataset.video;
+    image.after(video);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch(() => {});
+    }
+  };
+
   const render = () => {
     const shot = shots[index];
+    stopVideo();
+    image.hidden = Boolean(shot.dataset.video);
+    if (shot.dataset.video) startVideo(shot);
     image.src = shot.currentSrc || shot.src;
     image.alt = shot.alt || '';
     lightbox.setAttribute('aria-label', shot.alt || 'Full size screenshot');
@@ -469,8 +549,12 @@ function initializeLightbox() {
     lightbox.hidden = true;
     document.body.style.overflow = '';
     image.src = '';
-    // Return focus to the card's active thumbnail (it may have moved while browsing).
-    const target = gallery?.querySelector('.shot-thumb.is-active') || lastTrigger;
+    stopVideo();
+    // Return focus to the button that opened it, or to the card's active thumbnail
+    // (it may have moved while browsing).
+    const target = lastTrigger?.matches('[data-open-video]')
+      ? lastTrigger
+      : gallery?.querySelector('.shot-thumb.is-active') || lastTrigger;
     if (target) target.focus();
     lastTrigger = null;
     gallery = null;
@@ -502,6 +586,20 @@ function initializeLightbox() {
     });
   });
 
+  document.querySelectorAll('[data-open-video]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      // Leave "open in new tab" clicks alone; the link itself points at the file.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const frame = document.getElementById(link.dataset.openVideo);
+      const shot = frame?.querySelector('img[data-video]');
+      if (!shot) return;
+      e.preventDefault();
+      link.focus();
+      open(shot, frame);
+      gallery?.querySelectorAll('.shot-thumb')[index]?.click();
+    });
+  });
+
   closeButton.addEventListener('click', close);
   prevButton.addEventListener('click', () => step(-1));
   nextButton.addEventListener('click', () => step(1));
@@ -513,7 +611,9 @@ function initializeLightbox() {
   // Horizontal swipe on touch screens.
   let touchStartX = null;
   lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    // Dragging the video's seek bar is not a swipe.
+    const swipe = e.touches.length === 1 && e.target !== video;
+    touchStartX = swipe ? e.touches[0].clientX : null;
   }, { passive: true });
   lightbox.addEventListener('touchend', (e) => {
     if (touchStartX === null) return;
@@ -530,14 +630,16 @@ function initializeLightbox() {
       return;
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      // On a focused video the arrows seek.
+      if (video && document.activeElement === video) return;
       e.preventDefault();
       step(e.key === 'ArrowRight' ? 1 : -1);
       return;
     }
-    // Focus trap: cycle through the visible lightbox buttons.
+    // Focus trap: cycle through the video (if any) and the visible lightbox buttons.
     if (e.key === 'Tab') {
       e.preventDefault();
-      const focusables = [prevButton, nextButton, closeButton].filter((btn) => !btn.hidden);
+      const focusables = [video, prevButton, nextButton, closeButton].filter((el) => el && !el.hidden);
       const current = focusables.indexOf(document.activeElement);
       const next = (current + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
       focusables[next].focus();
@@ -593,7 +695,7 @@ function initializeTerminalToggle() {
 
 // Case studies used to be dialogs addressed by #case-* hashes; keep old links alive.
 const LEGACY_CASE_PAGES = {
-  '#case-handytools': 'case-studies/handytools/',
+  '#case-handytools': 'case-studies/topotech/',
   '#case-iasmos': 'case-studies/iasmos-museum/',
   '#case-citycare': 'case-studies/citycare/'
 };

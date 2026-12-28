@@ -1,4 +1,4 @@
-/* Base layer: replaces the Bootstrap 5.3 Reboot, container, .btn and utilities this site used */
+/* Base layer: reset, container and buttons */
 *,
 ::before,
 ::after{ box-sizing: border-box; }
@@ -618,8 +618,48 @@ body.matrixmode-active.bg-dev{
   cursor: pointer;
 }
 
+/* Hover preview, stacked over the poster of a video slide. */
+.shot-preview{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.shot-frame img.is-active + .shot-preview.is-playing{ opacity: 1; }
+
+.shot-play{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  padding-left: 4px;
+  border: 1px solid rgba(121,242,255,0.55);
+  border-radius: 999px;
+  background: rgba(21,51,71,0.92);
+  color: var(--accent);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.shot-frame img[data-video].is-active ~ .shot-play{ opacity: 1; }
+
+.shot-frame img.is-active + .shot-preview.is-playing ~ .shot-play{ opacity: 0; }
+
 @media (prefers-reduced-motion: reduce){
-  .shot-frame img{ transition: none; }
+  .shot-frame img,
+  .shot-play{ transition: none; }
 }
 
 .shot-thumbs{
@@ -650,6 +690,20 @@ body.matrixmode-active.bg-dev{
   object-fit: contain;
   object-position: center;
   display: block;
+}
+
+.shot-thumb-video{ position: relative; }
+
+.shot-thumb-video::after{
+  content: "\25B6\FE0E" / "";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: rgba(3,6,16,0.45);
+  font-size: 0.9rem;
 }
 
 .shot-thumb:hover{ opacity: 0.85; }
@@ -913,6 +967,13 @@ body.matrixmode-active.bg-dev{
   background: rgba(0,0,0,0.45);
 }
 
+.lightbox-video{ background: #000; }
+
+.lightbox-video:focus-visible{
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
 .lightbox-close{
   position: fixed;
   top: 16px;
@@ -1030,6 +1091,11 @@ body.matrixmode-active.bg-dev{
 
 .case-gallery .shot-caption{ border-bottom: 0; }
 
+.case-demo{
+  margin-top: 12px;
+  scroll-margin-top: 90px;
+}
+
 .case-body{
   padding-top: 8px;
   font-size: 0.93rem;
@@ -1100,7 +1166,7 @@ body.matrixmode-active.bg-dev{
   .case-title{ font-size: 1.3rem; }
 }
 
-/* Utilities (the subset of Bootstrap's the markup and app.js use) */
+/* Utilities */
 .d-flex{ display: flex; }
 .flex-wrap{ flex-wrap: wrap; }
 .justify-content-between{ justify-content: space-between; }

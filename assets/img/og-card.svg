@@ -29,10 +29,10 @@
   <!-- name -->
   <text x="74" y="212" font-size="68" font-weight="700" fill="#ffffff">Theodoros Mangas</text>
 
-  <!-- positioning line -->
+  <!-- role -->
   <text x="74" y="286" font-size="34" fill="#79f2ff">Software Engineer · Python · Django</text>
 
-  <!-- differentiator -->
+  <!-- background -->
   <text x="74" y="352" font-size="27" fill="#ffffff" opacity="0.80">Backend-focused, full-stack capable. I build, ship</text>
   <text x="74" y="394" font-size="27" fill="#ffffff" opacity="0.80">and run Django apps end to end, backed by a</text>
   <text x="74" y="436" font-size="27" fill="#ffffff" opacity="0.80">surveying &amp; geoinformatics background.</text>

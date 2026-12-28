@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Theodoros Mangas | Software Engineer (Python · Django)</title>
   <meta name="description"
-    content="Theodoros Mangas — backend-focused Python/Django software engineer who builds, ships and runs web applications end to end: two live production platforms and an engineering SaaS in restricted beta." />
+    content="Theodoros Mangas — backend-focused Python/Django software engineer who builds, ships and runs web applications end to end: two live production platforms and a surveying SaaS in restricted beta." />
   <meta name="author" content="Theodoros Mangas (Θεόδωρος Μάγγας)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0b1020" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Theodoros Mangas (Θεόδωρος Μάγγας) | Software Engineer (Python · Django)" />
   <meta name="twitter:description"
-    content="Backend-focused Python/Django engineer: two live production platforms and an engineering SaaS in restricted beta, with a surveying and geoinformatics background." />
+    content="Backend-focused Python/Django engineer: two live production platforms and a surveying SaaS in restricted beta, with a surveying and geoinformatics background." />
   <meta name="twitter:image" content="https://theodoros-mangas.github.io/my-portfolio/assets/img/og-card.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -78,8 +78,8 @@
           "position": 1,
           "item": {
             "@type": "SoftwareApplication",
-            "name": "HandyTools",
-            "description": "Engineering and utilities SaaS: PDF, image and OCR tools plus a Leaflet Surveyor Toolkit for Greek cadastral work, with tiered plans enforced server-side",
+            "name": "TopoTech",
+            "description": "Surveying SaaS for Greece: a Leaflet Surveyor Toolkit, coordinate conversion, Hellenic Cadastre DXF checks and topographic sheets, with plan limits enforced server-side",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "programmingLanguage": "Python"
@@ -90,16 +90,6 @@
           "position": 2,
           "item": {
             "@type": "WebSite",
-            "name": "Engineering & Software Services — Agropixida",
-            "description": "Bilingual engineering practice platform with a project showcase, customer area and public GIS toolbox",
-            "url": "https://www.agropixida-syn2.gr"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "WebSite",
             "name": "Iasmos Culture Club Museum",
             "description": "Bilingual museum website with a custom-built CMS for exhibits, events, and content management",
             "url": "https://www.museum-iasmos-cultureclub.gr/en/"
@@ -107,7 +97,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "item": {
             "@type": "SoftwareApplication",
             "name": "CityCare",
@@ -116,6 +106,28 @@
             "operatingSystem": "Web",
             "programmingLanguage": "Python"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "pyvault",
+            "description": "Local-first desktop password manager for Windows and Linux using the KeePass KDBX 4 format",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Windows, Linux",
+            "programmingLanguage": "Python"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebSite",
+            "name": "Engineering & Software Services — Agropixida",
+            "description": "Bilingual engineering practice platform with a project showcase, customer area and public GIS toolbox",
+            "url": "https://www.agropixida-syn2.gr"
+          }
         }
       ]
     }
@@ -123,7 +135,6 @@
 </head>
 
 <body class="bg-dev text-light">
-  <!-- secret command hint: try typing matrixmode -->
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="container py-3">
@@ -168,7 +179,7 @@
         <ul class="hero-stats mb-4">
           <li>2 live production sites</li>
           <li>1 SaaS in beta</li>
-          <li>~1,300 automated tests</li>
+          <li>6,900+ automated tests</li>
           <li>10+ years in surveying</li>
         </ul>
         <div class="d-flex flex-wrap gap-2 justify-content-center">
@@ -227,66 +238,85 @@
       <div class="panel">
         <h2 class="panel-title">projects/</h2>
         <div class="panel-body">
-          <p class="section-note">Live sites are linked below. Source for my own products is private because they
-            are commercial, but I can share code access or a walkthrough for technical interviews.</p>
+          <p class="section-note">Live sites are linked below. Source code is private, but I can share code access or a walkthrough for technical interviews.</p>
           <div class="projects-grid">
 
             <article class="project-card" data-gallery>
-              <div class="shot-frame" id="shots-handytools">
-                <img src="assets/img/screenshots/Handytools_03.webp"
-                  alt="HandyTools tool library: a filterable grid of tool cards including Surveyor Toolkit, PDF multi-tool, unit converter and image utilities"
-                  class="is-active" width="1600" height="770" loading="lazy" decoding="async"
-                  data-caption="Tool library — category filters and live search across the modular toolbox">
-                <img src="assets/img/screenshots/Handytools_04.webp"
-                  alt="Surveyor Toolkit map workspace with a layers sidebar, drawing and measurement toolbar, and an onboarding dialog explaining GeoJSON, KML, KMZ and DXF import"
-                  width="1600" height="764" loading="lazy" decoding="async"
-                  data-caption="Surveyor Toolkit — import DXF/KML/KMZ/GeoJSON, measure, and convert coordinates">
-                <img src="assets/img/screenshots/Handytools_02.webp"
-                  alt="HandyTools landing page headline about licensing, priority queueing and API access, beside a system status panel showing API, queue and database online"
-                  width="1600" height="616" loading="lazy" decoding="async"
-                  data-caption="Landing — licensing tiers, API access, and live system status">
+              <div class="shot-frame" id="shots-topotech">
+                <img src="assets/img/screenshots/topotech_demo.webp"
+                  alt="Demo video of the Surveyor Toolkit: a cadastre parcel selected on the map beside its planning research report"
+                  class="is-active" width="1600" height="900" loading="lazy" decoding="async"
+                  data-video="assets/video/topotech-demo.mp4" data-preview="assets/video/topotech-preview.mp4"
+                  data-caption="Demo — cadastre parcels, a planning research report and a topographic sheet (34 s, no sound)">
+                <span class="shot-play" aria-hidden="true">&#9654;&#65038;</span>
+                <img src="assets/img/screenshots/topotech_01.webp"
+                  alt="Surveyor Toolkit map with demo parcels over satellite imagery, a layers sidebar, drawing tools and a measurement card showing area and perimeter"
+                  width="1600" height="900" loading="lazy" decoding="async"
+                  data-caption="Surveyor Toolkit — draw with snapping and measure in the Greek national grid (demo data)">
+                <img src="assets/img/screenshots/topotech_02.webp"
+                  alt="Topographic sheet review tab showing the parcel area, road frontage, a buildability verdict and the draft Greek legal text"
+                  width="1600" height="900" loading="lazy" decoding="async"
+                  data-caption="Topographic sheet — figures, buildability check and draft text before the DXF export">
+                <img src="assets/img/screenshots/topotech_04.webp"
+                  alt="TopoTech tools page listing Coordinate Converter, Area and Distances, Coordinate Table OCR, cadastre DXF Checker and geometric change diagram builder"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Tools — converters, OCR and Hellenic Cadastre checks as standalone pages">
+                <img src="assets/img/screenshots/topotech_03.webp"
+                  alt="TopoTech home page with the headline The Hellenic Cadastre, coordinates and topographic sheets, without the hassle"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Home — the workflow from layer check to cadastre submission">
               </div>
-              <div class="shot-thumbs" role="group" aria-label="HandyTools screenshots">
-                <button class="shot-thumb is-active" type="button" aria-pressed="true"
-                  aria-label="Tool library">
-                  <img src="assets/img/screenshots/Handytools_03.webp" alt="" width="160" height="77" decoding="async">
+              <div class="shot-thumbs" role="group" aria-label="TopoTech demo video and screenshots">
+                <button class="shot-thumb shot-thumb-video is-active" type="button" aria-pressed="true"
+                  aria-label="Demo video">
+                  <img src="assets/img/screenshots/topotech_demo.webp" alt="" width="160" height="90" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
-                  aria-label="Surveyor toolkit map">
-                  <img src="assets/img/screenshots/Handytools_04.webp" alt="" width="160" height="76" decoding="async">
+                  aria-label="Surveyor Toolkit map">
+                  <img src="assets/img/screenshots/topotech_01.webp" alt="" width="160" height="90" decoding="async">
                 </button>
-                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1" aria-label="Landing page">
-                  <img src="assets/img/screenshots/Handytools_02.webp" alt="" width="160" height="62" decoding="async">
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Topographic sheet review">
+                  <img src="assets/img/screenshots/topotech_02.webp" alt="" width="160" height="90" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Tools page">
+                  <img src="assets/img/screenshots/topotech_04.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Home page">
+                  <img src="assets/img/screenshots/topotech_03.webp" alt="" width="160" height="77" decoding="async">
                 </button>
               </div>
-              <p class="shot-caption" data-caption-target>Tool library — category filters and live search across the
-                modular toolbox</p>
+              <p class="shot-caption" data-caption-target>Demo — cadastre parcels, a planning research report and a topographic sheet (34 s, no sound)</p>
               <div class="card-body">
                 <div class="card-head">
                   <div>
-                    <h3 class="project-title">HandyTools</h3>
-                    <div class="project-kicker">Engineering &amp; utilities SaaS — own product, built solo</div>
+                    <h3 class="project-title">TopoTech</h3>
+                    <div class="project-kicker">Surveying SaaS for Greece — own product, built solo (formerly HandyTools)</div>
                   </div>
                   <span class="status-pill status-build">beta</span>
                 </div>
-                <p class="project-plain">A toolbox for surveyors and offices: PDF, image and text tools, plus a map workspace for Greek land-registry work.</p>
-                <p class="project-desc">PDF, image and OCR tools plus a full-screen Leaflet Surveyor Toolkit for
-                  Greek cadastral work, in English and Greek, with Free/Pro/Enterprise tiers enforced server-side
-                  through DRF permissions.</p>
+                <p class="project-plain">Helps Greek land surveyors check their files, draw parcels and produce topographic sheets in the browser, before anything goes to the land registry.</p>
+                <p class="project-desc">A full-screen Leaflet Surveyor Toolkit plus standalone tools: coordinate conversion,
+                  OCR for coordinate tables, a DXF checker for Hellenic Cadastre submissions, a builder for geometric
+                  change diagrams, and print-ready DXF sheets. In English and Greek, with plan limits enforced
+                  server-side.</p>
                 <details class="project-details">
                   <summary>Technical details</summary>
                   <div class="project-meta">
-                  <strong>Background jobs:</strong> Celery/Redis pipelines for OCR and PDF conversion with bounded
-                  retries, late acknowledgement, time limits and atomic result writes. Uploads up to 50 MB are staged
-                  on disk and passed to workers by path, keeping them out of Redis messages.<br>
-                  <strong>Architecture:</strong> Framework-free, mypy-checked domain modules behind thin class-based
-                  DRF views. Coordinate conversions route through a single GGRS87 (ΕΓΣΑ87) pivot instead of pairwise
-                  transforms. Per-user quotas hold under concurrency with <code>select_for_update</code> row locks.<br>
-                  <strong>Quality:</strong> ~700 tests in GitHub Actions alongside ruff, mypy and a missing-migration
-                  check, with Docker images pushed to GHCR. Greek coordinate transformations (HEPOS, HATT) are tested to
-                  the millimetre against official values.<br>
-                  <strong>Status:</strong> 230+ commits since July 2025. A restricted beta is open to invited
-                  engineers while the build continues.
+                  <strong>Background jobs:</strong> Celery/Redis with separate queues for OCR, cadastre checks and parcel
+                  research, bounded retries, time limits and atomic result writes. Uploads are staged on disk and passed
+                  to workers by path, keeping them out of Redis messages.<br>
+                  <strong>Architecture:</strong> The geometry and cadastre rules live in a separate, framework-free Python
+                  package behind thin DRF views. Coordinate conversions route through a single GGRS87 (ΕΓΣΑ87) pivot
+                  instead of pairwise transforms. Per-user quotas hold under concurrency with
+                  <code>select_for_update</code> row locks.<br>
+                  <strong>Quality:</strong> 5,700+ automated tests, with ruff, mypy and a missing-migration check in
+                  GitHub Actions. Greek coordinate transformations (HEPOS, HATT) are tested to the millimetre against
+                  official values.<br>
+                  <strong>Status:</strong> 760+ commits since July 2025. Deployed as a restricted beta for invited
+                  engineers. Stripe billing is built and still to be verified before launch.
                   </div>
                 </details>
                 <div class="tech-stack">
@@ -296,17 +326,238 @@
                   <span class="tag">Celery</span>
                   <span class="tag">Redis</span>
                   <span class="tag">PostgreSQL 17</span>
-                  <span class="tag">EasyOCR</span>
-                  <span class="tag">PyMuPDF</span>
-                  <span class="tag">pyproj</span>
+                  <span class="tag">PostGIS</span>
                   <span class="tag">Leaflet</span>
+                  <span class="tag">pyproj</span>
+                  <span class="tag">Shapely</span>
+                  <span class="tag">ezdxf</span>
+                  <span class="tag">EasyOCR</span>
                   <span class="tag">Docker Compose</span>
                   <span class="tag">Nginx</span>
                 </div>
                 <div class="project-actions">
-                  <a href="mailto:magg_theod@live.com?subject=HandyTools%20restricted%20beta%20access%20request"
-                    class="btn btn-sm btn-cta">Request beta access</a>
-                  <a href="case-studies/handytools/" class="btn btn-sm btn-dev">Case study →</a>
+                  <a href="assets/video/topotech-demo.mp4" class="btn btn-sm btn-cta" data-open-video="shots-topotech">▶ Watch demo (34 s)</a>
+                  <a href="case-studies/topotech/" class="btn btn-sm btn-dev">Case study →</a>
+                  <a href="mailto:magg_theod@live.com?subject=TopoTech%20restricted%20beta%20access%20request"
+                    class="btn btn-sm btn-dev">Request beta access</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-gallery>
+              <div class="shot-frame" id="shots-iasmos">
+                <img src="assets/img/screenshots/iasmos_museum_01.webp"
+                  alt="Iasmos museum homepage with a large photo of the stone museum building and navigation in English"
+                  class="is-active" width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Public site — bilingual (EL/EN) with a staff-managed carousel">
+                <img src="assets/img/screenshots/iasmos_museum_03.webp"
+                  alt="Museum exhibits page with a category sidebar and photo cards of woven textiles and traditional costumes"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Exhibits — the collection, browsable by category">
+                <img src="assets/img/screenshots/iasmos_museum_02.webp"
+                  alt="Museum control panel listing carousel slides with published status, edit and delete actions, and a sidebar of content types"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Custom CMS — staff manage exhibits, events, pages and media themselves (demo data)">
+              </div>
+              <div class="shot-thumbs" role="group" aria-label="Iasmos museum screenshots">
+                <button class="shot-thumb is-active" type="button" aria-pressed="true"
+                  aria-label="Public homepage">
+                  <img src="assets/img/screenshots/iasmos_museum_01.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Exhibits page">
+                  <img src="assets/img/screenshots/iasmos_museum_03.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="CMS control panel">
+                  <img src="assets/img/screenshots/iasmos_museum_02.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+              </div>
+              <p class="shot-caption" data-caption-target>Public site — bilingual (EL/EN) with a staff-managed carousel</p>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <h3 class="project-title">Iasmos Culture Club Museum</h3>
+                    <div class="project-kicker">Paid client project — bilingual museum platform</div>
+                  </div>
+                  <span class="status-pill status-live">live</span>
+                </div>
+                <p class="project-plain">A bilingual museum website whose team edits everything themselves through a simple dashboard I built for them.</p>
+                <p class="project-desc">Full-stack Django site built for a museum client in place of an off-the-shelf
+                  CMS, so every part of the site (exhibits, events, pages, team, media) is editable by their own
+                  staff through a purpose-built moderator dashboard, with soft delete and superuser-only restore.
+                </p>
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
+                  <strong>Highlights:</strong> Full CRUD over exhibits and events (RSVP booking + calendar export);
+                  bilingual EL/EN throughout.<br>
+                  <strong>Privacy by design:</strong> Self-hosted, cookie-free analytics with daily-rotating visitor
+                  hashes; consent-gated YouTube and Maps embeds; moderator Markdown sanitised with nh3; django-axes
+                  login protection.<br>
+                  <strong>Quality:</strong> 366 automated tests; documented backup and restore procedures for the
+                  database and media.<br>
+                  <strong>Status:</strong> Built solo over ~3 months, delivered September 2026. In daily use by the
+                  museum team; I maintain it on an ongoing basis.
+                  </div>
+                </details>
+                <div class="tech-stack">
+                  <span class="tag">Python</span>
+                  <span class="tag">Django 6</span>
+                  <span class="tag">SQLite</span>
+                  <span class="tag">django-modeltranslation</span>
+                  <span class="tag">django-axes</span>
+                  <span class="tag">nh3</span>
+                  <span class="tag">Docker</span>
+                  <span class="tag">Nginx</span>
+                  <span class="tag">Gunicorn</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://www.museum-iasmos-cultureclub.gr/en/" class="btn btn-sm btn-cta" target="_blank"
+                    rel="noopener">Visit live site →</a>
+                  <a href="case-studies/iasmos-museum/" class="btn btn-sm btn-dev">Case study →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-gallery>
+              <div class="shot-frame" id="shots-citycare">
+                <img src="assets/img/screenshots/CityCare_01.webp"
+                  alt="CityCare watering page: a city map with green, yellow and red pins showing how recently each place was watered"
+                  class="is-active" width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Action map — pin colour shows how recently each place was looked after (demo data)">
+                <img src="assets/img/screenshots/CityCare_02.webp"
+                  alt="CityCare actions-by-location view: a searchable list of 12 locations beside a map and the logged volunteer actions"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Actions by location — who did what, where and when">
+                <img src="assets/img/screenshots/CityCare_03.webp"
+                  alt="CityCare admin panel showing a pending volunteer application with accept and decline buttons"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Admin panel — volunteer applications, teams, locations and action types">
+                <img src="assets/img/screenshots/CityCare_04.webp"
+                  alt="CityCare landing page with illustrated cards for Cleaning, Watering and Caring"
+                  width="1600" height="770" loading="lazy" decoding="async"
+                  data-caption="Landing — each kind of work gets its own card and map">
+              </div>
+              <div class="shot-thumbs" role="group" aria-label="CityCare screenshots">
+                <button class="shot-thumb is-active" type="button" aria-pressed="true"
+                  aria-label="Action map">
+                  <img src="assets/img/screenshots/CityCare_01.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Actions by location">
+                  <img src="assets/img/screenshots/CityCare_02.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Admin panel">
+                  <img src="assets/img/screenshots/CityCare_03.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Landing page">
+                  <img src="assets/img/screenshots/CityCare_04.webp" alt="" width="160" height="77" decoding="async">
+                </button>
+              </div>
+              <p class="shot-caption" data-caption-target>Action map — pin colour shows how recently each place was looked after (demo data)</p>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <h3 class="project-title">CityCare</h3>
+                    <div class="project-kicker">Volunteer team coordination &amp; live city map</div>
+                  </div>
+                  <span class="status-pill status-build">deploy-ready</span>
+                </div>
+                <p class="project-plain">Volunteer teams see on a map which parts of the city need care next, and log what they've done.</p>
+                <p class="project-desc">Volunteer teams log care, cleaning and watering work against real places on
+                  a live Leaflet map, where pin colour shows how recently each place was looked after. Action types,
+                  teams and volunteer intake are all managed from an admin panel.</p>
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
+                  <strong>Highlights:</strong> Configurable bilingual action types, each with its own map page;
+                  volunteer applications with expiring single-use invite links; per-team roles (member, team lead,
+                  moderator) checked through one permissions module; per-team daily statistics; Greek/English UI.<br>
+                  <strong>Quality:</strong> 490+ tests; GitHub Actions runs the suite against both SQLite and PostgreSQL.<br>
+                  <strong>Status:</strong> Built and deployment-ready; not yet running with live users.
+                  </div>
+                </details>
+                <div class="tech-stack">
+                  <span class="tag">Python 3.13</span>
+                  <span class="tag">Django 6</span>
+                  <span class="tag">PostgreSQL 17</span>
+                  <span class="tag">Leaflet</span>
+                  <span class="tag">Chart.js</span>
+                  <span class="tag">Bootstrap 5.3</span>
+                  <span class="tag">GitHub Actions</span>
+                </div>
+                <div class="project-actions">
+                  <a href="case-studies/citycare/" class="btn btn-sm btn-dev">Case study →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-gallery>
+              <div class="shot-frame" id="shots-pyvault">
+                <img src="assets/img/screenshots/pyvault_01.webp"
+                  alt="pyvault desktop window with a group tree, an entry list and a detail pane showing a hidden password and a live TOTP code"
+                  class="is-active" width="1600" height="971" loading="lazy" decoding="async"
+                  data-caption="Vault view — hidden passwords, one-click copy and live TOTP codes (demo vault)">
+                <img src="assets/img/screenshots/pyvault_02.webp"
+                  alt="pyvault search for user:alice excluding shop, with matching entries from several groups"
+                  width="1600" height="971" loading="lazy" decoding="async"
+                  data-caption="Search — filters such as user: and -word, fast enough to run while typing">
+              </div>
+              <div class="shot-thumbs" role="group" aria-label="pyvault screenshots">
+                <button class="shot-thumb is-active" type="button" aria-pressed="true"
+                  aria-label="Vault view">
+                  <img src="assets/img/screenshots/pyvault_01.webp" alt="" width="160" height="97" decoding="async">
+                </button>
+                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
+                  aria-label="Search">
+                  <img src="assets/img/screenshots/pyvault_02.webp" alt="" width="160" height="97" decoding="async">
+                </button>
+              </div>
+              <p class="shot-caption" data-caption-target>Vault view — hidden passwords, one-click copy and live TOTP codes (demo vault)</p>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <h3 class="project-title">pyvault</h3>
+                    <div class="project-kicker">Local-first desktop password manager — own project</div>
+                  </div>
+                  <span class="status-pill status-build">in development</span>
+                </div>
+                <p class="project-plain">Keeps your passwords in one encrypted file on your own computer, with no account and no server.</p>
+                <p class="project-desc">A PySide6 desktop app for Windows and Linux that stores everything in the standard
+                  KeePass KDBX 4 format, so the same vault opens in KeePassXC or on a phone. It imports from browsers,
+                  Bitwarden, 1Password and LastPass, and exports again so nobody is locked in.</p>
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
+                  <strong>Security:</strong> No home-made crypto: KDBX 4 through pykeepass, with Argon2id tuned to about
+                  one second per unlock. Auto-lock, clipboard clearing, and tests that fail if secrets reach the logs or
+                  <code>random</code> is imported in the core.<br>
+                  <strong>Data safety:</strong> Each save writes a backup, then a temporary file that replaces the vault, so
+                  a crash can't leave it half-written. If another device changed the file, the two copies are merged by
+                  entry ID and the older version goes into history.<br>
+                  <strong>Performance:</strong> Search went from about 385 ms to 1 ms per keystroke at 1,000 entries.<br>
+                  <strong>Quality:</strong> 335 tests (pytest, Hypothesis, pytest-qt), strict mypy on the core and CI on
+                  Windows and Linux with a 90% coverage gate for the core.<br>
+                  <strong>Status:</strong> Version 0.1.1, in early development. Builds as a Windows installer, a portable
+                  zip and a Linux AppImage.
+                  </div>
+                </details>
+                <div class="tech-stack">
+                  <span class="tag">Python 3.12+</span>
+                  <span class="tag">PySide6 (Qt)</span>
+                  <span class="tag">KDBX 4</span>
+                  <span class="tag">Argon2id</span>
+                  <span class="tag">pytest</span>
+                  <span class="tag">Hypothesis</span>
+                  <span class="tag">mypy</span>
+                  <span class="tag">PyInstaller</span>
+                  <span class="tag">GitHub Actions</span>
+                </div>
+                <div class="project-actions">
+                  <a href="mailto:magg_theod@live.com?subject=pyvault%20code%20access" class="btn btn-sm btn-dev">Ask for a code walkthrough</a>
                 </div>
               </div>
             </article>
@@ -375,143 +626,6 @@
               </div>
             </article>
 
-            <article class="project-card" data-gallery>
-              <div class="shot-frame" id="shots-iasmos">
-                <img src="assets/img/screenshots/iasmos_museum_01.webp"
-                  alt="Iasmos museum public homepage: bilingual navigation with a photo carousel of the museum building and a news panel"
-                  class="is-active" width="1600" height="770" loading="lazy" decoding="async"
-                  data-caption="Public site — bilingual (EL/EN) with staff-managed carousel and announcements">
-                <img src="assets/img/screenshots/iasmos_museum_02.webp"
-                  alt="Custom CMS control panel listing carousel slides with published status, edit and delete actions, and a sidebar of manageable content types"
-                  width="1600" height="768" loading="lazy" decoding="async"
-                  data-caption="Custom CMS — staff manage exhibits, events, pages and media themselves">
-              </div>
-              <div class="shot-thumbs" role="group" aria-label="Iasmos museum screenshots">
-                <button class="shot-thumb is-active" type="button" aria-pressed="true"
-                  aria-label="Public homepage">
-                  <img src="assets/img/screenshots/iasmos_museum_01.webp" alt="" width="160" height="77"
-                    decoding="async">
-                </button>
-                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
-                  aria-label="CMS control panel">
-                  <img src="assets/img/screenshots/iasmos_museum_02.webp" alt="" width="160" height="77"
-                    decoding="async">
-                </button>
-              </div>
-              <p class="shot-caption" data-caption-target>Public site — bilingual (EL/EN) with staff-managed carousel
-                and announcements</p>
-              <div class="card-body">
-                <div class="card-head">
-                  <div>
-                    <h3 class="project-title">Iasmos Culture Club Museum</h3>
-                    <div class="project-kicker">Paid client project — bilingual museum platform</div>
-                  </div>
-                  <span class="status-pill status-live">live</span>
-                </div>
-                <p class="project-plain">A bilingual museum website whose team edits everything themselves through a simple dashboard I built for them.</p>
-                <p class="project-desc">Full-stack Django site built for a museum client in place of an off-the-shelf
-                  CMS, so every part of the site (exhibits, events, pages, team, media) is editable by their own
-                  staff through a purpose-built moderator dashboard, with soft delete and superuser-only restore.
-                </p>
-                <details class="project-details">
-                  <summary>Technical details</summary>
-                  <div class="project-meta">
-                  <strong>Highlights:</strong> Full CRUD over exhibits and events (RSVP booking + calendar export);
-                  bilingual EL/EN throughout.<br>
-                  <strong>Privacy by design:</strong> Self-hosted, cookie-free analytics with daily-rotating visitor
-                  hashes; consent-gated YouTube and Maps embeds; moderator Markdown sanitised with nh3; django-axes
-                  login protection.<br>
-                  <strong>Quality:</strong> 355 automated tests; documented backup and restore procedures for the
-                  database and media.<br>
-                  <strong>Status:</strong> Built solo over ~3 months, delivered September 2026. In daily use by the
-                  museum team; I maintain it on an ongoing basis.
-                  </div>
-                </details>
-                <div class="tech-stack">
-                  <span class="tag">Python</span>
-                  <span class="tag">Django 6</span>
-                  <span class="tag">SQLite</span>
-                  <span class="tag">django-modeltranslation</span>
-                  <span class="tag">django-axes</span>
-                  <span class="tag">nh3</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Nginx</span>
-                  <span class="tag">Gunicorn</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://www.museum-iasmos-cultureclub.gr/en/" class="btn btn-sm btn-cta" target="_blank"
-                    rel="noopener">Visit live site →</a>
-                  <a href="case-studies/iasmos-museum/" class="btn btn-sm btn-dev">Case study →</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card" data-gallery>
-              <div class="shot-frame" id="shots-citycare">
-                <img src="assets/img/screenshots/CityCare_02.webp"
-                  alt="CityCare actions-by-location view: a searchable list of 11 city locations beside a Leaflet map with pins and a panel of logged volunteer watering actions"
-                  class="is-active" width="1600" height="762" loading="lazy" decoding="async"
-                  data-caption="Live city map — volunteer actions logged against real locations">
-                <img src="assets/img/screenshots/CityCare_03.webp"
-                  alt="CityCare admin panel managing action types, with a sidebar for volunteer applications, locations, teams, users and team actions"
-                  width="1600" height="764" loading="lazy" decoding="async"
-                  data-caption="Admin panel — action types, teams, locations and volunteer applications">
-                <img src="assets/img/screenshots/CityCare_01.webp"
-                  alt="CityCare landing page with illustrated cards for the Cleaning, Watering and Caring volunteer workflows"
-                  width="1600" height="764" loading="lazy" decoding="async"
-                  data-caption="Landing — each volunteer workflow gets its own card and map view">
-              </div>
-              <div class="shot-thumbs" role="group" aria-label="CityCare screenshots">
-                <button class="shot-thumb is-active" type="button" aria-pressed="true"
-                  aria-label="Live city map">
-                  <img src="assets/img/screenshots/CityCare_02.webp" alt="" width="160" height="76" decoding="async">
-                </button>
-                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1" aria-label="Admin panel">
-                  <img src="assets/img/screenshots/CityCare_03.webp" alt="" width="160" height="76" decoding="async">
-                </button>
-                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1" aria-label="Landing page">
-                  <img src="assets/img/screenshots/CityCare_01.webp" alt="" width="160" height="76" decoding="async">
-                </button>
-              </div>
-              <p class="shot-caption" data-caption-target>Live city map — volunteer actions logged against real
-                locations</p>
-              <div class="card-body">
-                <div class="card-head">
-                  <div>
-                    <h3 class="project-title">CityCare</h3>
-                    <div class="project-kicker">Volunteer team coordination &amp; live city map</div>
-                  </div>
-                  <span class="status-pill status-build">deploy-ready</span>
-                </div>
-                <p class="project-plain">Volunteer teams see on a map which parts of the city need care next, and log what they've done.</p>
-                <p class="project-desc">Volunteer teams log care, cleaning and watering work against real places on
-                  a live Leaflet map, where pin colour shows how recently each place was looked after. Action types,
-                  teams and volunteer intake are all managed from an admin panel.</p>
-                <details class="project-details">
-                  <summary>Technical details</summary>
-                  <div class="project-meta">
-                  <strong>Highlights:</strong> Configurable bilingual action types, each with its own map page;
-                  volunteer applications with expiring single-use invite links; per-team roles (member, team lead,
-                  moderator) checked through one permissions module; per-team daily statistics; Greek/English UI.<br>
-                  <strong>Quality:</strong> 258 tests in GitHub Actions, run against both SQLite and PostgreSQL.<br>
-                  <strong>Status:</strong> Built and deployment-ready; not yet running with live users.
-                  </div>
-                </details>
-                <div class="tech-stack">
-                  <span class="tag">Python 3.13</span>
-                  <span class="tag">Django 6</span>
-                  <span class="tag">PostgreSQL 17</span>
-                  <span class="tag">Leaflet</span>
-                  <span class="tag">Chart.js</span>
-                  <span class="tag">Bootstrap 5.3</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-actions">
-                  <a href="case-studies/citycare/" class="btn btn-sm btn-dev">Case study →</a>
-                </div>
-              </div>
-            </article>
-
           </div>
         </div>
       </div>
@@ -532,16 +646,16 @@
           </p>
           <h3 class="h6 text-accent">Shipped</h3>
           <ul class="about-list mb-3">
-            <li>Celery/Redis OCR and PDF pipelines for HandyTools, with bounded retries, time limits and atomic
-              result writes.</li>
+            <li>Celery/Redis pipelines for OCR and cadastre checks in TopoTech, with bounded retries, time limits and
+              atomic result writes.</li>
             <li>Per-user quotas that hold under concurrency, using <code>select_for_update</code> row locks.</li>
             <li>Greek coordinate transformations (HEPOS, HATT) tested to the millimetre against official values.</li>
-            <li>A moderator CMS for a museum client, with 355 tests and documented backup and restore.</li>
-            <li>About 700 tests on HandyTools, with ruff, mypy and a missing-migration check in CI.</li>
+            <li>A moderator CMS for a museum client, with 366 tests and documented backup and restore.</li>
+            <li>5,700+ tests on TopoTech, with ruff, mypy and a missing-migration check in CI.</li>
           </ul>
           <h3 class="h6 text-accent">Next</h3>
           <ul class="about-list mb-3">
-            <li>Paid-tier priority routing in Celery and Stripe billing for HandyTools.</li>
+            <li>TopoTech launch: verifying Stripe billing end to end, then paid-tier priority routing in Celery.</li>
           </ul>
           <p class="mb-2">
             My surveying and geoinformatics background brings domain expertise in GIS, spatial data and engineering
@@ -549,7 +663,7 @@
           </p>
           <p class="mb-0">
             Looking for backend-focused Python/Django roles, and open to full-stack Django positions, B2B contracts
-            and freelance projects. I run HandyTools as my own product and take on employment or contract work
+            and freelance projects. I run TopoTech as my own product and take on employment or contract work
             alongside it, with clear priority for client and employer commitments.
           </p>
         </div>
@@ -610,7 +724,7 @@
                 and maintain Django applications end to end (data model, backend, interfaces, deployment and ongoing
                 support) for clients, for my own engineering practice and for my own products. I run production apps as Docker Compose stacks on Hetzner Cloud with
                 written deploy, backup and restore runbooks. Work includes a bilingual museum platform delivered solo
-                in ~3 months and an engineering SaaS now in restricted beta.</p>
+                in ~3 months and TopoTech, a surveying SaaS now in restricted beta.</p>
               <div class="d-flex flex-wrap gap-1">
                 <span class="tag">Python</span>
                 <span class="tag">Django</span>
@@ -647,7 +761,7 @@
 
           <h3 class="h6 text-accent mt-2">Education &amp; certification</h3>
           <ul class="about-list mb-0">
-            <li>B.Sc. Surveying &amp; Geoinformatics Engineering — TEI of Central Macedonia, 2013</li>
+            <li>B.Sc. Surveying &amp; Geoinformatics Engineering — International Hellenic University (formerly TEI of Central Macedonia), 2013</li>
             <li>Advanced Python Developer Certificate — PeopleCert, 2022</li>
             <li>Languages: Greek (native), English (fluent)</li>
           </ul>
@@ -682,6 +796,7 @@
             <h3 class="h6 text-accent">Testing &amp; Quality</h3>
             <div class="d-flex flex-wrap gap-1">
               <span class="tag">Django test framework (unittest)</span>
+              <span class="tag">pytest</span>
               <span class="tag">ruff</span>
               <span class="tag">mypy</span>
               <span class="tag">GitHub Actions CI</span>
@@ -763,10 +878,10 @@
 
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
-    <button class="lightbox-close" type="button" aria-label="Close image">✕</button>
-    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">‹</button>
     <img class="lightbox-img" src="" alt="">
-    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next">›</button>
   </div>
   <script src="assets/app.js"></script>
 </body>
