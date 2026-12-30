@@ -581,6 +581,9 @@ body.matrixmode-active.bg-dev{
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Cards without screenshots keep their own height instead of stretching to the row */
+.project-card:not([data-gallery]){ align-self: start; }
+
 .project-card:hover{
   border-color: rgba(121,242,255,0.28);
   transform: translateY(-2px);

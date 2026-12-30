@@ -128,6 +128,17 @@
             "description": "Bilingual engineering practice platform with a project showcase, customer area and public GIS toolbox",
             "url": "https://www.agropixida-syn2.gr"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Pump simulator",
+            "description": "Client tool for testing and demoing how a platform reacts to different pump scenarios",
+            "applicationCategory": "DeveloperApplication",
+            "programmingLanguage": "Python"
+          }
         }
       ]
     }
@@ -626,6 +637,39 @@
               </div>
             </article>
 
+            <article class="project-card">
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <h3 class="project-title">Pump simulator</h3>
+                    <div class="project-kicker">Client project — under NDA</div>
+                  </div>
+                  <span class="status-pill status-build">in development</span>
+                </div>
+                <p class="project-plain">Lets a client test and demo how their platform reacts to different pump scenarios, without needing real pumps.</p>
+                <p class="project-desc">A Python service with a web console for running ready-made scenarios and watching the
+                  results. The client, their platform and the code can't be shared.</p>
+                <details class="project-details">
+                  <summary>Technical details</summary>
+                  <div class="project-meta">
+                  <strong>Architecture:</strong> FastAPI service with a server-rendered HTMX console.<br>
+                  <strong>Quality:</strong> 370+ automated tests, with ruff and strict mypy in GitHub Actions.<br>
+                  <strong>Status:</strong> In development since November 2026.
+                  </div>
+                </details>
+                <div class="tech-stack">
+                  <span class="tag">Python 3.12</span>
+                  <span class="tag">FastAPI</span>
+                  <span class="tag">HTMX</span>
+                  <span class="tag">Pydantic</span>
+                  <span class="tag">pytest</span>
+                  <span class="tag">mypy</span>
+                  <span class="tag">Docker Compose</span>
+                  <span class="tag">GitHub Actions</span>
+                </div>
+              </div>
+            </article>
+
           </div>
         </div>
       </div>
@@ -779,9 +823,11 @@
               <span class="tag">Python</span>
               <span class="tag">Django</span>
               <span class="tag">Django REST Framework</span>
+              <span class="tag">FastAPI</span>
               <span class="tag">Celery</span>
               <span class="tag">Redis</span>
               <span class="tag">PostgreSQL</span>
+              <span class="tag">PostGIS</span>
               <span class="tag">MySQL</span>
               <span class="tag">SQLite</span>
               <span class="tag">ORM Query Optimisation</span>
@@ -818,6 +864,7 @@
             <h3 class="h6 text-accent">Frontend</h3>
             <div class="d-flex flex-wrap gap-1">
               <span class="tag">JavaScript</span>
+              <span class="tag">HTMX</span>
               <span class="tag">HTML5 / CSS3</span>
               <span class="tag">Bootstrap</span>
               <span class="tag">Leaflet</span>
