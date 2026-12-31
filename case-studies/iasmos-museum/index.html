@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://theodoros-mangas.github.io/my-portfolio/assets/img/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Theodoros Mangas — Software Engineer (Python · Django)" />
+  <meta property="og:image:alt" content="Theodoros Mangas — Backend Engineer (Python · Django)" />
   <meta property="og:site_name" content="Theodoros Mangas (Θεόδωρος Μάγγας) Portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Iasmos Culture Club Museum case study | Theodoros Mangas" />
@@ -26,6 +26,7 @@
   <meta name="twitter:image" content="https://theodoros-mangas.github.io/my-portfolio/assets/img/og-card.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 
@@ -41,7 +42,9 @@
           <span class="ms-2 fw-semibold">teo@portfolio</span>
         </div>
         <div class="header-nav">
-          <nav class="nav-links" aria-label="Primary">
+          <button class="btn btn-sm btn-dev nav-toggle" id="navToggle" type="button" aria-expanded="false"
+            aria-controls="navLinks"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+          <nav class="nav-links" id="navLinks" aria-label="Primary">
             <a class="btn btn-sm btn-dev" href="../../#projects">Projects</a>
             <a class="btn btn-sm btn-dev" href="../../#about">About</a>
             <a class="btn btn-sm btn-dev" href="../../#how-i-work">How I work</a>
@@ -87,15 +90,15 @@
         <div class="shot-thumbs" role="group" aria-label="Iasmos museum screenshots">
           <button class="shot-thumb is-active" type="button" aria-pressed="true"
             aria-label="Public homepage">
-            <img src="../../assets/img/screenshots/iasmos_museum_01.webp" alt="" width="160" height="77" decoding="async">
+            <img src="../../assets/img/thumbs/iasmos_museum_01.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
           </button>
           <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
             aria-label="Exhibits page">
-            <img src="../../assets/img/screenshots/iasmos_museum_03.webp" alt="" width="160" height="77" decoding="async">
+            <img src="../../assets/img/thumbs/iasmos_museum_03.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
           </button>
           <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
             aria-label="CMS control panel">
-            <img src="../../assets/img/screenshots/iasmos_museum_02.webp" alt="" width="160" height="77" decoding="async">
+            <img src="../../assets/img/thumbs/iasmos_museum_02.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
           </button>
         </div>
         <p class="shot-caption" data-caption-target>Public site — bilingual (EL/EN) with a staff-managed carousel</p>

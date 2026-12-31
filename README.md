@@ -1,6 +1,6 @@
-# Theodoros Mangas - Software Engineering Portfolio
+# Theodoros Mangas - Backend Engineering Portfolio
 
-Source for my personal portfolio site. I'm a software engineer (Python · Django), backend-focused and comfortable across the full stack, who builds, ships and runs Django applications end to end, with a surveying and geoinformatics background.
+Source for my personal portfolio site. I'm a backend engineer (Python · Django), comfortable across the full stack, who builds, ships and runs Django applications end to end, with a surveying and geoinformatics background.
 
 ## Focus
 

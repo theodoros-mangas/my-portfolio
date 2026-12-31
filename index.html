@@ -4,40 +4,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Theodoros Mangas | Software Engineer (Python · Django)</title>
+  <title>Theodoros Mangas | Backend Engineer (Python · Django)</title>
   <meta name="description"
-    content="Theodoros Mangas — backend-focused Python/Django software engineer who builds, ships and runs web applications end to end: two live production platforms and a surveying SaaS in restricted beta." />
+    content="Theodoros Mangas — Python/Django backend engineer who builds, ships and runs web applications end to end: two live production platforms and a surveying SaaS in restricted beta." />
   <meta name="author" content="Theodoros Mangas (Θεόδωρος Μάγγας)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0b1020" />
   <link rel="canonical" href="https://theodoros-mangas.github.io/my-portfolio/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Theodoros Mangas (Θεόδωρος Μάγγας) | Software Engineer (Python · Django)" />
+  <meta property="og:title" content="Theodoros Mangas (Θεόδωρος Μάγγας) | Backend Engineer (Python · Django)" />
   <meta property="og:description"
-    content="Backend-focused Python/Django engineer who builds, ships and runs web applications end to end — Celery pipelines, REST APIs, Docker deployments — with a surveying and geoinformatics background." />
+    content="Python/Django backend engineer who builds, ships and runs web applications end to end — Celery pipelines, REST APIs, Docker deployments — with a surveying and geoinformatics background." />
   <meta property="og:url" content="https://theodoros-mangas.github.io/my-portfolio/" />
   <meta property="og:image" content="https://theodoros-mangas.github.io/my-portfolio/assets/img/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt"
-    content="Theodoros Mangas — Software Engineer (Python · Django)" />
+    content="Theodoros Mangas — Backend Engineer (Python · Django)" />
   <meta property="og:site_name" content="Theodoros Mangas (Θεόδωρος Μάγγας) Portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Theodoros Mangas (Θεόδωρος Μάγγας) | Software Engineer (Python · Django)" />
+  <meta name="twitter:title" content="Theodoros Mangas (Θεόδωρος Μάγγας) | Backend Engineer (Python · Django)" />
   <meta name="twitter:description"
-    content="Backend-focused Python/Django engineer: two live production platforms and a surveying SaaS in restricted beta, with a surveying and geoinformatics background." />
+    content="Python/Django backend engineer: two live production platforms and a surveying SaaS in restricted beta, with a surveying and geoinformatics background." />
   <meta name="twitter:image" content="https://theodoros-mangas.github.io/my-portfolio/assets/img/og-card.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/style.css" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Theodoros Mangas",
-      "jobTitle": "Software Engineer (Python · Django)",
-      "description": "Backend-focused Python/Django software engineer who builds, ships and runs web applications end to end, with a surveying and geoinformatics background.",
+      "jobTitle": "Backend Engineer (Python · Django)",
+      "description": "Python/Django backend engineer who builds, ships and runs web applications end to end, with a surveying and geoinformatics background.",
       "url": "https://theodoros-mangas.github.io/my-portfolio/",
       "sameAs": [
         "https://github.com/Teo-Mgs",
@@ -123,21 +124,21 @@
           "@type": "ListItem",
           "position": 5,
           "item": {
-            "@type": "WebSite",
-            "name": "Engineering & Software Services — Agropixida",
-            "description": "Bilingual engineering practice platform with a project showcase, customer area and public GIS toolbox",
-            "url": "https://www.agropixida-syn2.gr"
+            "@type": "SoftwareApplication",
+            "name": "Pump simulator",
+            "description": "Client tool for testing and demoing how a platform reacts to different pump scenarios",
+            "applicationCategory": "DeveloperApplication",
+            "programmingLanguage": "Python"
           }
         },
         {
           "@type": "ListItem",
           "position": 6,
           "item": {
-            "@type": "SoftwareApplication",
-            "name": "Pump simulator",
-            "description": "Client tool for testing and demoing how a platform reacts to different pump scenarios",
-            "applicationCategory": "DeveloperApplication",
-            "programmingLanguage": "Python"
+            "@type": "WebSite",
+            "name": "Agropixida",
+            "description": "Bilingual engineering office platform with a client area and public survey-file tools, live since 2022",
+            "url": "https://www.agropixida-syn2.gr/en/"
           }
         }
       ]
@@ -157,7 +158,9 @@
           <span class="ms-2 fw-semibold">teo@portfolio</span>
         </div>
         <div class="header-nav">
-          <nav class="nav-links" aria-label="Primary">
+          <button class="btn btn-sm btn-dev nav-toggle" id="navToggle" type="button" aria-expanded="false"
+            aria-controls="navLinks"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+          <nav class="nav-links" id="navLinks" aria-label="Primary">
             <a class="btn btn-sm btn-dev" href="#projects">Projects</a>
             <a class="btn btn-sm btn-dev" href="#about">About</a>
             <a class="btn btn-sm btn-dev" href="#how-i-work">How I work</a>
@@ -183,14 +186,14 @@
         <img class="hero-photo" src="assets/img/theodoros-mangas.webp" alt="Theodoros Mangas" width="120"
           height="120" decoding="async" fetchpriority="high">
         <h1 class="fw-bold mb-2">Theodoros Mangas</h1>
-        <p class="hero-role mb-1">Software Engineer <span class="note-muted">-</span> Python · Django</p>
-        <p class="hero-facts mb-3">Komotini, Greece · remote · open to EU/UK relocation · employment or contract</p>
+        <p class="hero-role mb-1">Backend Engineer <span class="note-muted">-</span> Python · Django</p>
+        <p class="hero-facts mb-3">Komotini, Greece · EU citizen · remote · open to EU/UK relocation · employment or contract</p>
         <p class="lead mb-3">I build and run Django web apps end to end: from the database to the server they
           live on.</p>
         <ul class="hero-stats mb-4">
           <li>2 live production sites</li>
           <li>1 SaaS in beta</li>
-          <li>6,900+ automated tests</li>
+          <li>Paid client site in daily use</li>
           <li>10+ years in surveying</li>
         </ul>
         <div class="d-flex flex-wrap gap-2 justify-content-center">
@@ -280,23 +283,23 @@
               <div class="shot-thumbs" role="group" aria-label="TopoTech demo video and screenshots">
                 <button class="shot-thumb shot-thumb-video is-active" type="button" aria-pressed="true"
                   aria-label="Demo video">
-                  <img src="assets/img/screenshots/topotech_demo.webp" alt="" width="160" height="90" decoding="async">
+                  <img src="assets/img/thumbs/topotech_demo.webp" alt="" width="160" height="90" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Surveyor Toolkit map">
-                  <img src="assets/img/screenshots/topotech_01.webp" alt="" width="160" height="90" decoding="async">
+                  <img src="assets/img/thumbs/topotech_01.webp" alt="" width="160" height="90" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Topographic sheet review">
-                  <img src="assets/img/screenshots/topotech_02.webp" alt="" width="160" height="90" decoding="async">
+                  <img src="assets/img/thumbs/topotech_02.webp" alt="" width="160" height="90" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Tools page">
-                  <img src="assets/img/screenshots/topotech_04.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/topotech_04.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Home page">
-                  <img src="assets/img/screenshots/topotech_03.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/topotech_03.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
               </div>
               <p class="shot-caption" data-caption-target>Demo — cadastre parcels, a planning research report and a topographic sheet (34 s, no sound)</p>
@@ -373,15 +376,15 @@
               <div class="shot-thumbs" role="group" aria-label="Iasmos museum screenshots">
                 <button class="shot-thumb is-active" type="button" aria-pressed="true"
                   aria-label="Public homepage">
-                  <img src="assets/img/screenshots/iasmos_museum_01.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/iasmos_museum_01.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Exhibits page">
-                  <img src="assets/img/screenshots/iasmos_museum_03.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/iasmos_museum_03.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="CMS control panel">
-                  <img src="assets/img/screenshots/iasmos_museum_02.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/iasmos_museum_02.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
               </div>
               <p class="shot-caption" data-caption-target>Public site — bilingual (EL/EN) with a staff-managed carousel</p>
@@ -453,19 +456,19 @@
               <div class="shot-thumbs" role="group" aria-label="CityCare screenshots">
                 <button class="shot-thumb is-active" type="button" aria-pressed="true"
                   aria-label="Action map">
-                  <img src="assets/img/screenshots/CityCare_01.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/CityCare_01.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Actions by location">
-                  <img src="assets/img/screenshots/CityCare_02.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/CityCare_02.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Admin panel">
-                  <img src="assets/img/screenshots/CityCare_03.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/CityCare_03.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Landing page">
-                  <img src="assets/img/screenshots/CityCare_04.webp" alt="" width="160" height="77" decoding="async">
+                  <img src="assets/img/thumbs/CityCare_04.webp" alt="" width="160" height="77" loading="lazy" decoding="async">
                 </button>
               </div>
               <p class="shot-caption" data-caption-target>Action map — pin colour shows how recently each place was looked after (demo data)</p>
@@ -520,11 +523,11 @@
               <div class="shot-thumbs" role="group" aria-label="pyvault screenshots">
                 <button class="shot-thumb is-active" type="button" aria-pressed="true"
                   aria-label="Vault view">
-                  <img src="assets/img/screenshots/pyvault_01.webp" alt="" width="160" height="97" decoding="async">
+                  <img src="assets/img/thumbs/pyvault_01.webp" alt="" width="160" height="97" loading="lazy" decoding="async">
                 </button>
                 <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1"
                   aria-label="Search">
-                  <img src="assets/img/screenshots/pyvault_02.webp" alt="" width="160" height="97" decoding="async">
+                  <img src="assets/img/thumbs/pyvault_02.webp" alt="" width="160" height="97" loading="lazy" decoding="async">
                 </button>
               </div>
               <p class="shot-caption" data-caption-target>Vault view — hidden passwords, one-click copy and live TOTP codes (demo vault)</p>
@@ -573,70 +576,6 @@
               </div>
             </article>
 
-            <article class="project-card" data-gallery>
-              <div class="shot-frame" id="shots-engineering">
-                <img src="assets/img/screenshots/Engineering_services_01.webp"
-                  alt="Engineer Tools page showing a searchable grid of utilities including a JSON-to-DXF converter and a vector file map viewer"
-                  class="is-active" width="1600" height="766" loading="lazy" decoding="async"
-                  data-caption="Public toolbox — searchable engineering utilities, free to use">
-                <img src="assets/img/screenshots/Engineering_services_02.webp"
-                  alt="Software development service page with a dark hero and bullet points covering MVC architecture and ORM database interaction"
-                  width="1600" height="770" loading="lazy" decoding="async"
-                  data-caption="Service pages — dynamic content with light/dark theming and EL/EN switching">
-              </div>
-              <div class="shot-thumbs" role="group" aria-label="Engineering services screenshots">
-                <button class="shot-thumb is-active" type="button" aria-pressed="true"
-                  aria-label="Engineer tools page">
-                  <img src="assets/img/screenshots/Engineering_services_01.webp" alt="" width="160" height="77"
-                    decoding="async">
-                </button>
-                <button class="shot-thumb" type="button" aria-pressed="false" tabindex="-1" aria-label="Service page">
-                  <img src="assets/img/screenshots/Engineering_services_02.webp" alt="" width="160" height="77"
-                    decoding="async">
-                </button>
-              </div>
-              <p class="shot-caption" data-caption-target>Public toolbox — searchable engineering utilities, free to
-                use</p>
-              <div class="card-body">
-                <div class="card-head">
-                  <div>
-                    <h3 class="project-title">Engineering &amp; Software Services — Agropixida</h3>
-                    <div class="project-kicker">Engineering practice platform — built and run end to end</div>
-                  </div>
-                  <span class="status-pill status-live">live</span>
-                </div>
-                <p class="project-plain">The website and client area of my own engineering office, with free tools that engineers use to convert survey files.</p>
-                <p class="project-desc">Full-stack Django platform I built and operate for my own technical-office
-                  practice: dynamic service pages, a project showcase, team profiles, bilingual content
-                  (Greek/English) and a customer management area.</p>
-                <details class="project-details">
-                  <summary>Technical details</summary>
-                  <div class="project-meta">
-                  <strong>Public toolbox:</strong> Generates DXF from coordinate files and converts between
-                  DXF/KML/KMZ/GeoJSON with GGRS87 (ΕΓΣΑ87) ↔ WGS84 reprojection, using ezdxf and pyproj.<br>
-                  <strong>Highlights:</strong> Multilingual CMS, integrated GIS tools, QR code generation, secure
-                  client portals.<br>
-                  <strong>Status:</strong> Live since 2022 and in daily use, with 10+ public engineering utilities.
-                  </div>
-                </details>
-                <div class="tech-stack">
-                  <span class="tag">Python</span>
-                  <span class="tag">Django</span>
-                  <span class="tag">DRF</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">Leaflet</span>
-                  <span class="tag">ezdxf</span>
-                  <span class="tag">pyproj</span>
-                  <span class="tag">modeltranslation</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://www.agropixida-syn2.gr" class="btn btn-sm btn-cta" target="_blank"
-                    rel="noopener">Visit live site →</a>
-                </div>
-              </div>
-            </article>
-
             <article class="project-card">
               <div class="card-body">
                 <div class="card-head">
@@ -670,6 +609,35 @@
               </div>
             </article>
 
+            <article class="project-card">
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <h3 class="project-title">Agropixida</h3>
+                    <div class="project-kicker">Engineering office platform — live since 2022</div>
+                  </div>
+                  <span class="status-pill status-live">live</span>
+                </div>
+                <p class="project-plain">My first production Django project, written by hand before AI coding tools.</p>
+                <p class="project-desc">The website and client area of my engineering office, with 10+ public tools for
+                  converting survey files, still used by partners and outside engineers. A new office site is
+                  planned.</p>
+                <div class="tech-stack">
+                  <span class="tag">Python</span>
+                  <span class="tag">Django</span>
+                  <span class="tag">DRF</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">Leaflet</span>
+                  <span class="tag">ezdxf</span>
+                  <span class="tag">pyproj</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://www.agropixida-syn2.gr/en/" class="btn btn-sm btn-cta" target="_blank"
+                    rel="noopener">Visit live site →</a>
+                </div>
+              </div>
+            </article>
+
           </div>
         </div>
       </div>
@@ -684,7 +652,7 @@
             started building them.
           </p>
           <p class="mb-3">
-            Software engineer specialising in Python, Django and PostgreSQL. I build full-stack on my own products,
+            Backend engineer specialising in Python, Django and PostgreSQL. I build full-stack on my own products,
             but my strongest focus is the backend: data modelling, REST APIs, background jobs, data processing and
             reliability. I own projects from first commit through deployment and ongoing maintenance.
           </p>
@@ -727,7 +695,8 @@
             <div class="practice">
               <h3 class="h6 text-accent">AI-assisted, human-reviewed</h3>
               <p>Design docs and plans drive coding agents (Claude Code) for implementation, tests and security
-                review. I review every change before it merges.</p>
+                review. I review every change before it merges. I built and shipped my first Django platform before
+                these tools existed, so I know what I'm reviewing.</p>
             </div>
             <div class="practice">
               <h3 class="h6 text-accent">CI on every push</h3>
@@ -741,13 +710,13 @@
             </div>
             <div class="practice">
               <h3 class="h6 text-accent">I run what I ship</h3>
-              <p>Docker Compose stacks on Hetzner Cloud: Gunicorn behind a shared Nginx proxy, Let's Encrypt TLS,
+              <p>My current apps run as Docker Compose stacks on Hetzner Cloud: Gunicorn behind a shared Nginx proxy, Let's Encrypt TLS,
                 loopback-only ports and memory limits.</p>
             </div>
             <div class="practice">
               <h3 class="h6 text-accent">Written runbooks</h3>
-              <p>Deploy, backup and restore procedures are documented for every production app, so recovery
-                doesn't depend on memory.</p>
+              <p>Deploy, backup and restore procedures are documented for my current production apps, so
+                recovery doesn't depend on memory.</p>
             </div>
           </div>
         </div>
@@ -766,7 +735,8 @@
               </div>
               <p class="small mb-2">Independent Python/Django developer (freelance and own products). I build
                 and maintain Django applications end to end (data model, backend, interfaces, deployment and ongoing
-                support) for clients, for my own engineering practice and for my own products. I run production apps as Docker Compose stacks on Hetzner Cloud with
+                support) for clients, for my own engineering practice and for my own products. I run my current
+                production apps as Docker Compose stacks on Hetzner Cloud with
                 written deploy, backup and restore runbooks. Work includes a bilingual museum platform delivered solo
                 in ~3 months and TopoTech, a surveying SaaS now in restricted beta.</p>
               <div class="d-flex flex-wrap gap-1">

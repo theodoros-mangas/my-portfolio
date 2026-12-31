@@ -6,7 +6,7 @@ let terminalReady = false;
 const commands = {
   whoareyou: {
     description: 'Display current user',
-    execute: () => 'Theodoros Mangas — Software engineer (Python · Django), backend-focused, surveying & geoinformatics background'
+    execute: () => 'Theodoros Mangas — Backend engineer (Python · Django), surveying & geoinformatics background'
   },
   projects: {
     description: 'View my projects',
@@ -398,6 +398,33 @@ function initializeBackToTop() {
   toggleButtonVisibility();
 }
 
+function initializeNavMenu() {
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  if (!toggle || !links) return;
+
+  const setOpen = (open) => {
+    links.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+  links.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  // The open menu covers the page, so close it once the user moves elsewhere
+  ['click', 'focusin'].forEach((type) => {
+    document.addEventListener(type, (e) => {
+      if (!links.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !links.classList.contains('is-open')) return;
+    setOpen(false);
+    toggle.focus();
+  });
+}
+
 function initializeGalleries() {
   document.querySelectorAll('[data-gallery]').forEach((card) => {
     const shots = card.querySelectorAll('.shot-frame img');
@@ -729,5 +756,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeTerminalToggle();
   initializeYear();
   initializeStickyHeader();
+  initializeNavMenu();
   initializeBackToTop();
 });
